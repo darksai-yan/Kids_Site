@@ -1,0 +1,110 @@
+<!-- templates/index.html -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Kids List</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .add-button {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .kid-card {
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin: 20px auto;
+            padding: 20px;
+            max-width: 400px;
+        }
+
+        .taken-home.yes {
+            background-color: #c8f7c5;
+            color: #2ecc71;
+            padding: 6px 10px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .taken-home.no {
+            background-color: #fddede;
+            color: #e74c3c;
+            padding: 6px 10px;
+            border-radius: 8px;
+            display: inline-block;
+        }
+
+        .btn-group {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+        }
+
+        form button {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .delete-btn {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .toggle-btn {
+            background-color: #f39c12;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Kids List</h1>
+    <a href="/add-kid" class="add-button"> Додати дитину</a>
+</header>
+
+{% for kid in kids %}
+    <div class="kid-card">
+        <h2>{{ kid.name }}</h2>
+        <p>Вік: {{ kid.age }}</p>
+        <p class="taken-home {% if kid.taken_home %}yes{% else %}no{% endif %}">
+            Забраний / забрана додому: {{ "Так" if kid.taken_home else "Ні" }}
+        </p>
+
+        <div class="btn-group">
+            <!-- Змінити статус -->
+            <form method="post" action="/kids/{{ kid.id }}/toggle">
+                <button type="submit" class="toggle-btn"> Змінити статус</button>
+            </form>
+
+            <!-- Видалити дитину -->
+            <form method="post" action="/kids/{{ kid.id }}/delete">
+                <button type="submit" class="delete-btn"> Видалити</button>
+            </form>
+        </div>
+    </div>
+{% endfor %}
+
+</body>
+</html>

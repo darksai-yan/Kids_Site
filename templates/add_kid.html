@@ -1,0 +1,85 @@
+<!-- templates/add_kid.html -->
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Додати дитину</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 10px;
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Додати дитину</h2>
+
+    {% if error_messages %}
+        <div class="error-message">
+            {% for msg in error_messages %}
+                <p>Вік повинен бути від 3 до 11</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form action="/submit-kid" method="post">
+        <label for="name">Ім'я:</label>
+        <input type="text" name="name" id="name" required>
+
+        <label for="age">Вік:</label>
+        <input type="number" name="age" id="age" required>
+
+        <label>
+            <input type="checkbox" name="taken_home">
+            Забрана додому
+        </label>
+
+        <button type="submit">Підтвердити</button>
+    </form>
+</div>
+
+</body>
+</html>
